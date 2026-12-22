@@ -26,12 +26,13 @@ That split matches how `openai/skills` treats skills as the primary public artif
 
 ## Included skills
 
-The plugin bundles all four Alchemy skills from the repo. Each skill self-routes based on its `When to use this skill` and `When to use a different skill` sections — there is no separate router skill.
+The plugin bundles all five Alchemy skills from the repo. Each skill self-routes based on its `When to use this skill` and `When to use a different skill` sections — there is no separate router skill.
 
 - **`alchemy-cli`** — Live agent work via the local `@alchemy/cli` (preferred local fallback).
 - **`alchemy-mcp`** — Live agent work via the hosted MCP server (`https://mcp.alchemy.com/mcp`) when the CLI is not installed.
 - **`alchemy-api`** — App code with a standard API key (preferred app-integration path).
 - **`agentic-gateway`** — App code without an API key, using x402 or MPP (specialized).
+- **`migrate-to-alchemy`** — Move an existing app from QuickNode, Helius, or another RPC provider to Alchemy.
 
 ## Naming
 
@@ -49,6 +50,7 @@ Edit the source skills first:
 - [`skills/alchemy-mcp`](../../skills/alchemy-mcp)
 - [`skills/alchemy-api`](../../skills/alchemy-api)
 - [`skills/agentic-gateway`](../../skills/agentic-gateway)
+- [`skills/migrate-to-alchemy`](../../skills/migrate-to-alchemy)
 
 Then resync the plugin bundle:
 
