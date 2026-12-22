@@ -12,6 +12,7 @@ SKILL_NAMES = (
     "alchemy-mcp",
     "alchemy-api",
     "agentic-gateway",
+    "migrate-to-alchemy",
 )
 
 

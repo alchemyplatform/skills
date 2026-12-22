@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Alchemy",
     "shortDescription": "Tools for crypto app development, live agent work, data, and infrastructure",
-    "longDescription": "Bundles Alchemy's public skills: alchemy-cli (live work via local CLI), alchemy-mcp (live work via hosted MCP server), alchemy-api (app code with API key), and agentic-gateway (app code with x402/MPP). Each skill self-routes — pick the path that matches whether you're doing live agent work or wiring Alchemy into application code.",
+    "longDescription": "Bundles Alchemy's public skills: alchemy-cli (live work via local CLI), alchemy-mcp (live work via hosted MCP server), alchemy-api (app code with API key), agentic-gateway (app code with x402/MPP), and migrate-to-alchemy (moving an app from QuickNode, Helius, or another provider). Each skill self-routes — pick the path that matches whether you're doing live agent work, wiring Alchemy into application code, or migrating an existing app.",
     "developerName": "Alchemy",
     "category": "Developer Tools",
     "capabilities": [

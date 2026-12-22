@@ -8,10 +8,11 @@ Pick the right skill in two questions:
 
 ```mermaid
 flowchart TD
-    Start(["Want to use Alchemy"]) --> Q1{"Live agent work<br/>or app code?"}
+    Start(["Want to use Alchemy"]) --> Q1{"Live agent work, app code,<br/>or a migration?"}
 
     Q1 -->|"Live work<br/>queries, admin, automation<br/>in this session"| Q2{"Local setup?"}
     Q1 -->|"App code<br/>that ships outside<br/>this session"| Q3{"Have an<br/>API key?"}
+    Q1 -->|"Migrating an app from<br/>QuickNode, Helius or<br/>another provider"| MIG["<b>migrate-to-alchemy</b><br/>inventory to cutover"]
 
     Q2 -->|"CLI installed<br/>(or both CLI and MCP)"| CLI["<b>alchemy-cli</b><br/>preferred local fallback"]
     Q2 -->|"Only MCP wired in,<br/>no CLI"| MCP["<b>alchemy-mcp</b><br/>hosted MCP server"]
@@ -22,15 +23,17 @@ flowchart TD
     Q3 -->|"No, autonomous agent,<br/>or explicit x402/MPP"| GW["<b>agentic-gateway</b><br/>specialized"]
 ```
 
-### 1. Live agent work, or app code?
+### 1. Live agent work, app code, or a migration?
 
 - **Live agent work** = the agent runs a query, admin command, or local automation **right now in this session**. The result is consumed in the conversation, not deployed as code.
 - **App code integration** = the agent wires Alchemy into application code (server, backend, dApp, worker, script) that runs **outside** this agent session.
+- **Migration** = an existing app moves to Alchemy from QuickNode, Helius, or another RPC provider. This covers both the account setup and the code changes, so go straight to `migrate-to-alchemy`.
 
 ### 2. Route based on local environment / auth
 
 | What you're doing | Use this skill |
 | --- | --- |
+| **Migration** from QuickNode, Helius, or another RPC provider | `migrate-to-alchemy` |
 | **Live agent work** + `@alchemy/cli` is installed locally | `alchemy-cli` (preferred local fallback) |
 | **Live agent work** + both `@alchemy/cli` and an MCP server are available | `alchemy-cli` (CLI is preferred when both are available) |
 | **Live agent work** + only an MCP server is wired into the client (no CLI) | `alchemy-mcp` |
@@ -77,6 +80,14 @@ Specialized app-integration skill for app code without an API key. Uses Alchemy'
 - **Protocols**: x402 (`@alchemy/x402` + `@x402/fetch` or `@x402/axios`) or MPP (`mppx`)
 - **Setup**: generate a wallet, fund it with USDC (or use Stripe via MPP)
 - **Entry point**: [`skills/agentic-gateway/SKILL.md`](skills/agentic-gateway/SKILL.md)
+
+### `skills/migrate-to-alchemy`
+
+Moves an existing app from QuickNode, Helius, or another RPC provider to Alchemy. Inventories the codebase, maps provider-specific methods, SDKs, webhooks and streams to their Alchemy equivalents, sets up the Alchemy app, rewrites the code on a branch, and compares responses from both providers before cutover. It asks before every account or code change.
+
+- **Auth**: uses the Alchemy CLI or MCP server for account work. The user copies API keys and signing keys into their own secret store
+- **Setup**: `alchemy init`, then ask your agent to "migrate this project from QuickNode to Alchemy"
+- **Entry point**: [`skills/migrate-to-alchemy/SKILL.md`](skills/migrate-to-alchemy/SKILL.md)
 
 ## Installation
 

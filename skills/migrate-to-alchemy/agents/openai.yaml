@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migrate to Alchemy"
+  short_description: "Move an app from QuickNode, Helius, or another RPC provider to Alchemy"
+  default_prompt: "Scan this repo for my current RPC provider, map every call to Alchemy, and walk me through the migration. Ask before any account change or code write."
