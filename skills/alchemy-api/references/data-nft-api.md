@@ -29,7 +29,8 @@ The `/v2/` counterparts of the same names (e.g., `isAirdrop`) are also being rem
 - `getCollectionsForOwner` → `getNFTsForOwner` + client-side grouping by `contract.address`.
 - `isAirdropNFT` → check `contract.spamClassifications` or `contract.isSpam` on any of the surviving endpoints.
 - `getSpamContracts` → check per-contract `contract.isSpam` on the surviving endpoints.
-- `getNFTSales` → migrate to on-chain event indexing (Transfers API) or an external NFT sales provider.
+- `getNFTSales` → migrate to on-chain event indexing (Trans
+fers API) or an external NFT sales provider.
 - `computeRarity`, `summarizeNFTAttributes`, `getCollectionMetadata`, `searchContractMetadata`, `isHolderOfContract`, `invalidateContract` → no direct replacements; if you rely on these, contact support before Sep 30.
 
 None of the removed methods are documented in the sections below — the surviving surface is what's shown.
